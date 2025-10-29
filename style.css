@@ -1,0 +1,111 @@
+/* style.css */
+/* 整体布局：让地图和侧边栏并排，并充满整个视窗 */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh; /* 确保占满整个屏幕高度 */
+    overflow: hidden; /* 隐藏滚动条 */
+}
+
+/* 地图容器 */
+#map {
+    height: 100%;
+    width: 75%; /* 地图占 75% 宽度 */
+    background-color: #f0f0f0;
+}
+
+/* 侧边栏 */
+.sidebar {
+    width: 25%; /* 侧边栏占 25% 宽度 */
+    padding: 15px;
+    box-sizing: border-box; 
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid #ccc;
+    z-index: 1000; /* 确保它在地图之上 */
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+/* 搜索和按钮样式 */
+#searchInput {
+    width: calc(100% - 22px); 
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+#searchButton, #resetButton {
+    width: 100%;
+    padding: 10px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.2s;
+}
+
+#searchButton {
+    background-color: #007bff; /* 蓝色 */
+}
+
+#resetButton {
+    background-color: #6c757d; /* 灰色 */
+}
+
+#searchButton:hover {
+    background-color: #0056b3;
+}
+
+#resetButton:hover {
+    background-color: #5a6268;
+}
+
+/* 信息面板 */
+#infoPanel {
+    margin-top: 20px;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    font-size: 0.9em;
+}
+
+/* --- Leaflet GeoJSON 默认和高亮样式 --- */
+
+/* 默认国家样式 */
+.country-default {
+    fillColor: #e6e6e6; /* 浅灰色填充 */
+    fillOpacity: 0.8;
+    color: #999; /* 边框颜色 */
+    weight: 0.5; /* 边框宽度 */
+}
+
+/* 鼠标悬停时的样式 (更丰富的功能) */
+.country-hover {
+    fillOpacity: 1;
+    weight: 1.5;
+    color: #000;
+}
+
+/* 高亮的国家样式 */
+.country-highlight {
+    fillColor: #ff5733; /* 醒目的橙红色 */
+    fillOpacity: 0.8;
+    color: #cc0000; /* 深红色边框 */
+    weight: 3;
+}
+
+/* 行政区划样式 */
+.admin-boundary {
+    fillColor: #ffffff; /* 浅色填充 */
+    fillOpacity: 0.1;
+    color: #007bff; /* 蓝色边框 */
+    weight: 1.5;
+    dashArray: '5, 5'; /* 虚线 */
+}
